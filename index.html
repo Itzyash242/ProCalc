@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProCalc — Professional Calculator Suite</title>
+<meta name="description" content="ProCalc: scientific calculator, unit converter, finance tools and programmer mode in one clean web app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><span class="logo">∑</span><b>ProCalc</b></div>
+  <nav id="tabs" aria-label="Tools">
+    <button data-t="calc" class="on">Calculator</button>
+    <button data-t="conv">Converter</button>
+    <button data-t="fin">Finance</button>
+    <button data-t="prog">Programmer</button>
+  </nav>
+  <button id="bTheme" class="icon" aria-label="Toggle light/dark theme">◐</button>
+</header>
+<main>
+  <section id="p-calc" class="panel on">
+    <div class="calc card">
+      <div class="bar">
+        <button id="bSci" aria-pressed="false">Scientific</button>
+        <button id="bHist" aria-pressed="false">History</button>
+        <button id="bCopy">Copy</button>
+      </div>
+      <section class="lcd" aria-live="polite">
+        <div class="status"><span id="sDeg">DEG</span><span id="sM"></span><span id="sInv"></span></div>
+        <div>
+          <div class="expr" id="expr"></div>
+          <div class="res" id="res">0</div>
+        </div>
+      </section>
+      <div class="hist" id="hist"></div>
+      <div class="grid sci" id="sci"></div>
+      <div class="grid" id="main"></div>
+    </div>
+  </section>
+  <section id="p-conv" class="panel">
+    <div class="card form narrow">
+      <h2>Unit Converter</h2>
+      <label>Category<select id="cCat"></select></label>
+      <div class="row2">
+        <label>From<select id="cFrom"></select></label>
+        <button id="cSwap" class="icon" aria-label="Swap units">⇄</button>
+        <label>To<select id="cTo"></select></label>
+      </div>
+      <label>Value<input id="cIn" type="number" value="1" step="any"></label>
+      <div class="out" id="cOut"></div>
+    </div>
+  </section>
+  <section id="p-fin" class="panel"><div class="cards" id="fin"></div></section>
+  <section id="p-prog" class="panel">
+    <div class="card form narrow">
+      <h2>Programmer — Number Bases</h2>
+      <div class="row2">
+        <label>Number<input id="gIn" type="text" value="255" autocomplete="off" spellcheck="false"></label>
+        <label>Input base<select id="gBase"><option value="10">DEC</option><option value="16">HEX</option><option value="8">OCT</option><option value="2">BIN</option></select></label>
+      </div>
+      <div id="gOut" class="out"></div>
+      <p class="hint">Tap a result to copy it.</p>
+    </div>
+  </section>
+</main>
+<footer>Built by <a href="https://github.com/Itzyash242">Rana Yashkumar</a> · HTML · CSS · JavaScript</footer>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
